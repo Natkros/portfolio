@@ -115,7 +115,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
 
               {/* GitHub */}
               <a
-                href="https://github.com/saxenakritarth0205"
+                href="https://github.com/Natkros"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => sound.playClick(800, 0.02)}
@@ -124,7 +124,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                 <div>
                   <span className="text-[10px] text-neutral-500 block uppercase">CODE REPOSITORIES</span>
                   <span className="font-bold text-black group-hover:text-[#E50914]">
-                    GITHUB / SAXENAKRITARTH
+                    GITHUB / NATKROS
                   </span>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#E50914] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />

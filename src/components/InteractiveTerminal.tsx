@@ -61,7 +61,7 @@ export const InteractiveTerminal: React.FC = () => {
       case 'contact':
         newLines.push({
           type: 'output',
-          text: '• Email: saxenakritarth0205@gmail.com\n• GitHub: https://github.com/saxenakritarth0205\n• Status: Ready to engineer intelligent production systems.',
+          text: '• Email: saxenakritarth0205@gmail.com\n• GitHub: https://github.com/Natkros\n• Status: Ready to engineer intelligent production systems.',
         });
         break;
 

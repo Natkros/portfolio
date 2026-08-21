@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
       'Sub-200ms parsing latency across multi-thousand line source trees',
       'Generates verifiable step-by-step patch suggestions with syntax validation',
     ],
-    githubUrl: 'https://github.com/saxenakritarth0205',
+    githubUrl: 'https://github.com/Natkros',
   },
   {
     id: 'autonomous-driving',
@@ -105,7 +105,7 @@ export const PROJECTS: Project[] = [
       'Robust lane-keeping under heavy rain, dawn glare, and night illumination',
       'Real-time inference running at 45 FPS on edge GPU hardware',
     ],
-    githubUrl: 'https://github.com/saxenakritarth0205',
+    githubUrl: 'https://github.com/Natkros',
   },
   {
     id: 'rag-intelligence',
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
       'Cosine similarity retrieval with precision@5 of 0.91 across 50,000 document nodes',
       'Dynamic source provenance with highlighted text attribution',
     ],
-    githubUrl: 'https://github.com/saxenakritarth0205',
+    githubUrl: 'https://github.com/Natkros',
   },
   {
     id: 'resume-analyzer',
@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
       'Granular score breakdown (Skills, Impact, Structure, Tech Match)',
       'Instant actionable recommendations for candidate resume refinement',
     ],
-    githubUrl: 'https://github.com/saxenakritarth0205',
+    githubUrl: 'https://github.com/Natkros',
   },
   {
     id: 'c-compiler',
@@ -175,7 +175,7 @@ export const PROJECTS: Project[] = [
       'Efficient symbol resolution supporting nested lexical scopes and pointers',
       'Demonstrates foundational systems mastery behind modern AI runtimes',
     ],
-    githubUrl: 'https://github.com/saxenakritarth0205',
+    githubUrl: 'https://github.com/Natkros',
   },
 ];
 
