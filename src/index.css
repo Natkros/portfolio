@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-syne: 'Syne', sans-serif;
+  --font-space: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-cinzel: 'Cinzel', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  
+  --color-warm-bg: #FFFFFF;
+  --color-dark-bg: #050505;
+  --color-card-dark: #0A0A0C;
+  --color-red-primary: #E50914;
+  --color-red-electric: #FF2E36;
+  --color-red-deep: #991B1B;
+  --color-red-glow: rgba(229, 9, 20, 0.35);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #050505;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Cinematic Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #E50914;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF2E36;
+}
+
+/* Subtle Film Grain Noise Overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Typography Classes */
+.font-bebas {
+  font-family: 'Bebas Neue', sans-serif;
+}
+.font-syne {
+  font-family: 'Syne', sans-serif;
+}
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+/* 3D Circular / Cylindrical / Orbital Spatial Utilities */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+/* Red Cinematic Glow Utilities */
+.text-glow-red {
+  text-shadow: 0 0 20px rgba(229, 9, 20, 0.6), 0 0 40px rgba(229, 9, 20, 0.2);
+}
+
+.box-glow-red {
+  box-shadow: 0 0 30px rgba(229, 9, 20, 0.25), inset 0 0 15px rgba(229, 9, 20, 0.1);
+}
+
+.border-glow-red {
+  border-color: #E50914;
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+}
+
+/* Anamorphic Lens Flare Line */
+.anamorphic-flare {
+  background: linear-gradient(90deg, transparent 0%, rgba(229, 9, 20, 0.1) 20%, rgba(229, 9, 20, 0.8) 50%, rgba(255, 255, 255, 0.9) 50%, rgba(229, 9, 20, 0.8) 50%, rgba(229, 9, 20, 0.1) 80%, transparent 100%);
+}
+
+/* Film Strip Sprocket Holes */
+.sprocket-holes {
+  background-image: radial-gradient(#000 40%, transparent 42%);
+  background-size: 16px 16px;
+}
+
+
