@@ -2,7 +2,7 @@
 
 export const GITHUB = 'https://github.com/Natkros';
 export const LINKEDIN = 'https://www.linkedin.com/in/kritarth-saxena-/';
-export const EMAIL = 'saxenakritarth0205@gmail.com';
+export const EMAIL = 'saxenakritarth0204@gmail.com';
 export const RESUME = '/Kritarth_Saxena_Resume.pdf';
 
 export const WORDS = ['measure.', 'trust.', 'test.', 'trace.'];
