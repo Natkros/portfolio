@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import photo from './assets/images/kritarth_photo.webp';
-import { EMAIL, EXPERIENCE, FAQ, GITHUB, LEADERSHIP, LINKEDIN, MORE, PROJECTS, RESUME, SKILLS, WORDS } from './content';
+import { EMAIL, EXPERIENCE, FAQ, FLOATING, GITHUB, LEADERSHIP, LINKEDIN, MANIFESTO, MORE, PROJECTS, RESUME, SKILLS, WORDS } from './content';
 
 const out = { target: '_blank', rel: 'noreferrer' } as const;
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,6 +156,54 @@ const Work: React.FC = () => {
   );
 };
 
+/** Pauses a part's moving pieces while it is off the screen. */
+function useResting<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    const seen = new IntersectionObserver(([e]) => el.classList.toggle('resting', !e.isIntersecting));
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+  return ref;
+}
+
+/** A slow band of the tools I use. The second copy only makes the loop seamless. */
+const Strip: React.FC = () => {
+  const tools = SKILLS.slice(0, 4).flatMap(([, items]) => items);
+  return (
+    <div ref={useResting<HTMLDivElement>()} className="strip">
+      <div className="belt">
+        {[false, true].map((copy) => (
+          <ul key={String(copy)} aria-hidden={copy || undefined}>
+            {tools.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Manifesto: React.FC = () => (
+  <section className="manifesto" aria-label="How I work">
+    <div className="wrap">
+      <p className="kicker">How I work</p>
+      {MANIFESTO.map(([a, b]) => (
+        <Reveal key={a}>
+          <p className="line">
+            {a} <em>{b}</em>
+          </p>
+        </Reveal>
+      ))}
+      <Reveal>
+        <p className="proof">In my RAG platform’s published benchmark, reranking and MMR lowered the results, so both stay off by default.</p>
+      </Reveal>
+    </div>
+  </section>
+);
+
 export default function App() {
   const bar = useRef<HTMLDivElement>(null);
 
@@ -183,29 +231,48 @@ export default function App() {
         <a href="#contact">Contact</a>
       </nav>
 
-      <header id="top" className="hero wrap">
-        <p className="kicker">Kritarth Saxena · AI Engineer</p>
+      <header id="top" ref={useResting<HTMLElement>()} className="hero wrap">
+        <p className="kicker">AI Engineer · Uttar Pradesh, India</p>
         <h1>
-          I build AI systems
-          <br />
-          you can <Rotating />
+          <span className="hello">I’m</span> Kritarth <em>Saxena</em>
         </h1>
-        <p className="lead">Generative AI, RAG and agentic systems in Python, measured with tests and evaluation.</p>
-        <div className="actions">
-          <a className="btn" href="#work">
-            View my work ↓
-          </a>
-          <a className="btn solid" href={RESUME} {...out}>
-            Resume ↗
-          </a>
-        </div>
-        <div className="portrait">
-          <img src={photo} alt="Kritarth Saxena" />
+        <div className="stage">
+          <p className="say">
+            I build AI systems
+            <br />
+            you can <Rotating />
+          </p>
+          <div className="orbit">
+            <div className="portrait">
+              <img src={photo} alt="Kritarth Saxena" />
+            </div>
+            <ul aria-label="Tools I build with">
+              {FLOATING.map(([name, use], n) => (
+                <li key={name} style={{ '--n': n } as React.CSSProperties}>
+                  <b>{name}</b>
+                  <span>{use}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="aside">
+            <p className="lead">Generative AI, RAG and agentic systems in Python, measured with tests and evaluation.</p>
+            <div className="actions">
+              <a className="btn" href="#work">
+                View my work ↓
+              </a>
+              <a className="btn solid" href={RESUME} {...out}>
+                Resume ↗
+              </a>
+            </div>
+          </div>
         </div>
       </header>
 
       <main>
+        <Strip />
         <Work />
+        <Manifesto />
 
         <section id="experience" className="wrap block">
           <p className="kicker">Experience</p>

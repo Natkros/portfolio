@@ -125,3 +125,19 @@ export const FAQ: [string, string][] = [
   ['Are you open to relocating?', 'Yes, anywhere. I am currently in Uttar Pradesh, India.'],
   ['How do you know your AI systems work?', 'I measure them: automated tests and hand-written evaluation questions, and I keep a feature off when the benchmark says it makes results worse.'],
 ];
+
+// The small cards floating around the photo on the first screen.
+export const FLOATING: [string, string][] = [
+  ['LangGraph', 'agents'],
+  ['RAG', 'cited answers'],
+  ['FastAPI', 'backends'],
+  ['PyTorch', 'models'],
+  ['Claude API', 'LLM apps'],
+  ['Docker', 'shipping'],
+];
+
+export const MANIFESTO: [string, string][] = [
+  ['A demo shows it', 'can work.'],
+  ['Tests show', 'when it doesn’t.'],
+  ['I keep only what', 'the numbers support.'],
+];
