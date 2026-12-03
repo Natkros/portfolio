@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
+import { useSectionProgress } from '../context/ScrollCameraContext';
 
 interface MaskedHeadingProps {
   children: React.ReactNode;
@@ -15,7 +15,7 @@ export const MaskedHeading: React.FC<MaskedHeadingProps> = ({
   const { progress } = useSectionProgress(containerRef);
 
   // When progress goes from 0.1 to 0.5, translateY goes from 100% to 0% with overshoot
-  const clampedProg = Math.max(0, Math.min(1, (progress - 0.15) / 0.4));
+  const clampedProg = Math.max(0, Math.min(1, (progress - 0.08) / 0.25));
   // Custom ease with slight overshoot
   const easeOvershoot = (t: number) => {
     const c4 = (2 * Math.PI) / 3;

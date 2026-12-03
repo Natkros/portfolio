@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { animateWhileVisible } from '../utils/animate';
 import { Sparkles, ArrowDown, Play, Film, Cpu, Zap, Activity, Orbit, ShieldCheck } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { useScrollCamera } from '../context/ScrollCameraContext';
+import { subscribeScroll } from '../context/ScrollCameraContext';
 import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 interface HeroSectionProps {
@@ -9,10 +10,19 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ scrollAngle = 0 }) => {
-  const { smoothScrollY, windowHeight } = useScrollCamera();
+  const [scroll, setScroll] = useState({ y: 0, h: 800 });
+  useEffect(
+    () =>
+      subscribeScroll((s) => {
+        // Past the first screen and a half the hero stops changing.
+        const y = Math.round(Math.min(s.smoothScrollY, s.windowHeight * 1.5));
+        setScroll((old) => (old.y === y && old.h === s.windowHeight ? old : { y, h: s.windowHeight }));
+      }),
+    []
+  );
   const [loadStage, setLoadStage] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const mouseRef = useRef({ x: 0, y: 0 });
 
   // 1. Clean staged entrance on load
   useEffect(() => {
@@ -36,7 +46,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ scrollAngle = 0 }) => 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
     let time = 0;
 
     const resize = () => {
@@ -50,8 +59,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ scrollAngle = 0 }) => 
       time += 0.02;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const cx = canvas.width / 2 + mouseOffset.x * 20;
-      const cy = canvas.height / 2 + mouseOffset.y * 12;
+      const cx = canvas.width / 2 + mouseRef.current.x * 20;
+      const cy = canvas.height / 2 + mouseRef.current.y * 12;
 
       // Draw Depth Orbital Lattice Rings
       for (let r = 1; r <= 3; r++) {
@@ -85,21 +94,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ scrollAngle = 0 }) => 
         ctx.restore();
       }
 
-      animId = requestAnimationFrame(draw);
     };
 
-    animId = requestAnimationFrame(draw);
+    const stop = animateWhileVisible(canvas, draw);
     return () => {
       window.removeEventListener('resize', resize);
-      cancelAnimationFrame(animId);
+      stop();
     };
-  }, [mouseOffset]);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setMouseOffset({ x, y });
+    mouseRef.current = { x, y };
   };
 
   const scrollToWork = () => {
@@ -109,14 +117,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ scrollAngle = 0 }) => 
   };
 
   // Clean scroll calculations:
-  const heroProgress = Math.min(1.5, Math.max(0, smoothScrollY / (windowHeight || 800)));
+  const heroProgress = Math.min(1.5, Math.max(0, scroll.y / (scroll.h || 800)));
 
   // Subtle, smooth natural drift on scroll:
   const kritarthX = -heroProgress * 40;
   const portraitX = -heroProgress * 25;
   const saxenaX = -heroProgress * 15;
 
-  const bgY = smoothScrollY * 0.15;
+  const bgY = scroll.y * 0.15;
 
   return (
     <section

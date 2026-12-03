@@ -24,7 +24,7 @@ export const IDENTITY_TRANSFORMATION = [
     title: 'DATA ENGINEERING',
     subtitle: 'High-Volume Ingestion & Tensor Pipelines',
     description: 'Transforming unstructured sensory data, token streams, and multi-modal inputs into mathematically rigorous tensor representations.',
-    keywords: ['Kafka', 'Pandas', 'OpenCV', 'Feature Stores', 'Tensor Flow'],
+    keywords: ['Kafka', 'Pandas', 'OpenCV', 'Feature Stores', 'TensorFlow'],
   },
   {
     id: 'vision',

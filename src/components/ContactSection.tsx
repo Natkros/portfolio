@@ -140,9 +140,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                 className="flex items-center justify-between p-4 bg-neutral-50 border border-black/15 rounded-xl hover:border-[#E50914] hover:shadow-lg transition-all cursor-pointer group"
               >
                 <div>
-                  <span className="text-[10px] text-neutral-500 block uppercase">CURRICULUM VITAE</span>
+                  <span className="text-[10px] text-neutral-500 block uppercase">INTERACTIVE SHELL</span>
                   <span className="font-bold text-black group-hover:text-[#E50914]">
-                    INTERACTIVE TERMINAL
+                    TRY THE TERMINAL
                   </span>
                 </div>
                 <FileText className="w-4 h-4 text-neutral-400 group-hover:text-[#E50914] shrink-0" />

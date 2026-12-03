@@ -1,21 +1,27 @@
 import React, { useState, useEffect } from 'react';
+import { subscribeScroll } from '../context/ScrollCameraContext';
 import { Film, Clapperboard, Disc, Volume2, VolumeX, Eye, Sparkles } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 interface CinematicOverlayProps {
   isCinemaScope: boolean;
   onToggleCinemaScope: () => void;
-  scrollAngle: number;
 }
 
 export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
   isCinemaScope,
   onToggleCinemaScope,
-  scrollAngle,
 }) => {
+  const [scrollAngle, setScrollAngle] = useState(0);
+  useEffect(() => {
+    // The dial is only shown on very wide screens.
+    if (!window.matchMedia('(min-width: 1536px)').matches) return;
+    return subscribeScroll((s) => setScrollAngle(Math.round(s.scrollY * 0.2)));
+  }, []);
   const [timecode, setTimecode] = useState('00:00:00:00');
 
   useEffect(() => {
+    if (!isCinemaScope) return; // the clock is hidden, so it does not need to tick
     let frame = 0;
     const interval = setInterval(() => {
       frame++;
@@ -27,7 +33,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
     }, 1000 / 24);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isCinemaScope]);
 
   return (
     <>

@@ -4,7 +4,7 @@ import { PROJECTS } from '../data/portfolioData';
 import { ProjectRagDemo } from './ProjectRagDemo';
 import { ProjectResumeAnalyzer } from './ProjectResumeAnalyzer';
 import { sound } from '../utils/audio';
-import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
+import { useSectionProgress } from '../context/ScrollCameraContext';
 
 interface ProjectCaseStudiesProps {
   scrollAngle?: number;

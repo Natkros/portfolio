@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { animateWhileVisible } from '../utils/animate';
 import * as THREE from 'three';
 
 interface NeuralNetworkCanvasProps {
@@ -24,7 +25,7 @@ export const NeuralNetworkCanvas: React.FC<NeuralNetworkCanvasProps> = ({ scroll
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     container.appendChild(renderer.domElement);
 
     // Group for entire neural structure
@@ -38,6 +39,9 @@ export const NeuralNetworkCanvas: React.FC<NeuralNetworkCanvasProps> = ({ scroll
     const redMaterial = new THREE.MeshBasicMaterial({ color: 0xE50914 });
     const whiteMaterial = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
 
+    const redSpots: THREE.Vector3[] = [];
+    const whiteSpots: THREE.Vector3[] = [];
+
     for (let i = 0; i < nodeCount; i++) {
       // Golden spiral sphere distribution
       const phi = Math.acos(-1 + (2 * i) / nodeCount);
@@ -50,11 +54,16 @@ export const NeuralNetworkCanvas: React.FC<NeuralNetworkCanvasProps> = ({ scroll
 
       const pos = new THREE.Vector3(x, y, z);
       positions.push(pos);
-
-      const mesh = new THREE.Mesh(geometry, Math.random() > 0.6 ? redMaterial : whiteMaterial);
-      mesh.position.copy(pos);
-      neuralGroup.add(mesh);
+      (Math.random() > 0.6 ? redSpots : whiteSpots).push(pos);
     }
+
+    // All dots of one colour are drawn together, which is far cheaper than one at a time.
+    const matrix = new THREE.Matrix4();
+    ([[redSpots, redMaterial], [whiteSpots, whiteMaterial]] as const).forEach(([spots, material]) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, spots.length);
+      spots.forEach((spot, i) => mesh.setMatrixAt(i, matrix.setPosition(spot)));
+      neuralGroup.add(mesh);
+    });
 
     // 2. Create Synaptic Connections (Lines between close nodes)
     const lineMaterial = new THREE.LineBasicMaterial({
@@ -118,12 +127,10 @@ export const NeuralNetworkCanvas: React.FC<NeuralNetworkCanvasProps> = ({ scroll
     window.addEventListener('resize', handleResize);
 
     // Animation Loop
-    let animationFrameId: number;
     const clock = new THREE.Clock();
 
     const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
+      const delta = Math.min(clock.getDelta(), 0.05);
 
       // Continuous rotation + mouse dampening + scroll angle integration
       neuralGroup.rotation.y += 0.2 * delta;
@@ -138,12 +145,14 @@ export const NeuralNetworkCanvas: React.FC<NeuralNetworkCanvasProps> = ({ scroll
       renderer.render(scene, camera);
     };
 
-    animate();
+    renderer.render(scene, camera);
+    const stop = animateWhileVisible(container, animate);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      cancelAnimationFrame(animationFrameId);
+      stop();
+      renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
@@ -220,8 +229,8 @@ export const NeuralNetworkCanvas: React.FC<NeuralNetworkCanvasProps> = ({ scroll
       {/* Bottom Telemetry Bar */}
       <div className="border-t border-white/10 pt-4 flex flex-col sm:flex-row justify-between items-center font-mono text-xs text-gray-400 gap-4 relative z-10">
         <div>TOPOLOGY: 768-D EMBEDDING LATTICE</div>
-        <div className="text-[#E50914]">OPTIMIZER: ADAMW // LOSS: 0.0012</div>
-        <div>STATUS: STABLE REAL-TIME CONVERGENCE</div>
+        <div className="text-[#E50914]">DECORATIVE VISUALISATION</div>
+        <div>MOVE THE CURSOR TO ROTATE</div>
       </div>
     </section>
   );

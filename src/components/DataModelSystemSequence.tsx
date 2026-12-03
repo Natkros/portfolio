@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
+import { useSectionProgress } from '../context/ScrollCameraContext';
 import { Sparkles, Database, Brain, Cpu, Rocket } from 'lucide-react';
 
 export const DataModelSystemSequence: React.FC = () => {
@@ -62,7 +62,7 @@ export const DataModelSystemSequence: React.FC = () => {
         </div>
 
         <div className="absolute top-4 right-6 sm:right-12 font-mono text-xs text-[#E50914] font-bold z-30">
-          SCROLL_PHYSICS: {Math.round(progress * 100)}%
+          SCROLL: {Math.round(progress * 100)}%
         </div>
 
         {/* 01. LAYER 1: DATA */}
@@ -149,7 +149,7 @@ export const DataModelSystemSequence: React.FC = () => {
             PRODUCT
           </h2>
           <p className="font-mono text-xs uppercase tracking-widest text-neutral-600 max-w-md text-center mt-2">
-            USER VALUE • ZERO LATENCY • MEASURABLE OUTCOMES
+            USER VALUE • REAL USERS • MEASURABLE OUTCOMES
           </p>
         </div>
 

@@ -20,7 +20,9 @@ export const InteractiveTerminal: React.FC = () => {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll inside the terminal box only. scrollIntoView would drag the whole page here.
+    const box = bottomRef.current?.parentElement;
+    if (box) box.scrollTop = box.scrollHeight;
   }, [lines]);
 
   const executeCommand = (cmdStr: string) => {
@@ -208,7 +210,6 @@ export const InteractiveTerminal: React.FC = () => {
             onKeyDown={handleKeyDown}
             placeholder="Type a command (e.g. 'whoami', 'capabilities', 'projects')..."
             className="flex-1 bg-transparent border-none text-white text-xs sm:text-sm focus:outline-none placeholder-gray-600 font-mono"
-            autoFocus
           />
           <button
             onClick={() => executeCommand(inputVal)}

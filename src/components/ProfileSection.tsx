@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { animateWhileVisible } from '../utils/animate';
 import { Eye, ShieldAlert, Cpu, Terminal, Compass, Zap, Sparkles, Activity, ShieldCheck, ScanFace, Radar, Layers } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
+import { useSectionProgress } from '../context/ScrollCameraContext';
 import { MaskedHeading, KineticDualLine } from './KineticTypography';
 import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
@@ -18,9 +19,11 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
 
   // Parallax calculations for Section 18:
   // Split-screen: Text moves LEFT, Portrait moves RIGHT, crossing paths with depth overlap!
-  const textShiftX = (0.5 - progress) * 220; // moves LEFT as user scrolls down
-  const portraitShiftX = (progress - 0.5) * 220; // moves RIGHT as user scrolls down
-  const engineerUpY = (0.5 - progress) * 140; // ENGINEER moves vertically upward
+  // The sideways drift is for wide screens; on phones it pushed text off the edge.
+  const drift = typeof window !== 'undefined' && window.innerWidth >= 1024 ? 1 : 0;
+  const textShiftX = drift * (0.5 - progress) * 220; // moves LEFT as user scrolls down
+  const portraitShiftX = drift * (progress - 0.5) * 220; // moves RIGHT as user scrolls down
+  const engineerUpY = drift * (0.5 - progress) * 140; // ENGINEER moves vertically upward
 
   // Procedural Autonomous Perception / Radar HUD Canvas
   useEffect(() => {
@@ -29,13 +32,15 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
     let sweepAngle = 0;
 
     const render = () => {
       sweepAngle += 0.035;
-      const w = (canvas.width = canvas.parentElement?.clientWidth || 500);
-      const h = (canvas.height = canvas.parentElement?.clientHeight || 450);
+      const w = canvas.parentElement?.clientWidth || 500;
+      const h = canvas.parentElement?.clientHeight || 450;
+      // Resizing a canvas is costly, so only do it when the size really changed.
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
 
       ctx.clearRect(0, 0, w, h);
       const cx = w / 2;
@@ -110,11 +115,10 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
         ctx.fillText(b.label, bx + 8, by + 3);
       });
 
-      animId = requestAnimationFrame(render);
     };
 
     render();
-    return () => cancelAnimationFrame(animId);
+    return animateWhileVisible(canvas, render);
   }, []);
 
   const handleTelemetrySelect = (type: 'vision' | 'nlp' | 'systems') => {
@@ -180,7 +184,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                 I am a <strong>Computer Science Engineer</strong> specializing in Artificial Intelligence, Computer Vision, Natural Language Processing, and Autonomous Systems.
               </p>
               <p>
-                Rather than treating AI as a black box of prompt wrappers, I engineer complete deterministic pipelines—from CUDA tensor dimension allocation and LiDAR sensor fusion in CARLA simulator, to low-level C compiler grammars and high-throughput vector retrieval engines.
+                Rather than treating AI as a black box of prompt wrappers, I engineer complete deterministic pipelines—from data preparation and model training to retrieval, agent orchestration, APIs and the interface people use.
               </p>
             </div>
           </MaskedHeading>
@@ -197,7 +201,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                AUTONOMOUS VISION
+                COMPUTER VISION
               </button>
               <button
                 onClick={() => handleTelemetrySelect('nlp')}
@@ -219,7 +223,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                LOW-LEVEL SYSTEMS
+                AGENT SYSTEMS
               </button>
             </div>
 
@@ -358,8 +362,8 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
 
                   {/* Top-Right Biometric Coordinates */}
                   <div className="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-white/10 p-2 rounded font-mono text-[9px] space-y-0.5 text-right">
-                    <div className="text-white font-bold">LAT: 28.6139° N</div>
-                    <div className="text-gray-400">LON: 77.2090° E</div>
+                    <div className="text-white font-bold">BASE: INDIA</div>
+                    <div className="text-gray-400">REMOTE: OPEN</div>
                     <div className="text-[#E50914] font-bold">DOMAIN: AI / ML</div>
                   </div>
 
@@ -437,8 +441,8 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                 <span className="text-white font-bold">AVAILABLE GLOBALLY</span>
               </div>
               <div className="bg-black/50 p-2.5 rounded border border-white/5">
-                <span className="text-gray-500 block">LATENCY (P99)</span>
-                <span className="text-[#E50914] font-bold">1.2 MS EDGE CUDA</span>
+                <span className="text-gray-500 block">FOCUS</span>
+                <span className="text-[#E50914] font-bold">RAG + AGENTS</span>
               </div>
             </div>
           </div>

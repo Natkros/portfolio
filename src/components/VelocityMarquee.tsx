@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { useScrollCamera } from '../context/ScrollCameraContext';
+import { animateWhileVisible } from '../utils/animate';
+import { subscribeScroll } from '../context/ScrollCameraContext';
 
 interface VelocityMarqueeProps {
   items?: string[];
@@ -17,30 +18,39 @@ export const VelocityMarquee: React.FC<VelocityMarqueeProps> = ({
     'RAG SYSTEMS',
     'AUTONOMOUS VEHICLES',
     'COMPILER SYSTEMS',
-    'EDGE CUDA INFERENCE',
+    'EDGE INFERENCE',
   ],
   baseSpeed = 0.6,
   className = '',
   theme = 'dark',
 }) => {
-  const { velocity } = useScrollCamera();
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
 
   useEffect(() => {
-    let animId: number;
+    const track = trackRef.current;
+    if (!track) return;
+    let velocity = 0;
+    const unsubscribe = subscribeScroll((s) => {
+      velocity = s.velocity;
+    });
+    let width = track.scrollWidth / 2;
+    const measure = () => {
+      width = track.scrollWidth / 2;
+    };
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
 
     const loop = () => {
       if (!trackRef.current) return;
       
       // Dynamic velocity multiplier: base speed + velocity addition
-      const extraVelocity = velocity * 0.8;
+      const extraVelocity = Math.max(-12, Math.min(12, velocity * 0.4));
       const currentSpeed = baseSpeed + extraVelocity;
       
       offsetRef.current -= currentSpeed;
       
       // Loop around seamless track width
-      const width = trackRef.current.scrollWidth / 2;
       if (width > 0) {
         if (offsetRef.current <= -width) {
           offsetRef.current += width;
@@ -50,12 +60,15 @@ export const VelocityMarquee: React.FC<VelocityMarqueeProps> = ({
       }
 
       trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-      animId = requestAnimationFrame(loop);
     };
 
-    animId = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(animId);
-  }, [velocity, baseSpeed]);
+    const stop = animateWhileVisible(track.parentElement!, loop);
+    return () => {
+      stop();
+      unsubscribe();
+      window.removeEventListener('resize', measure);
+    };
+  }, [baseSpeed]);
 
   const displayList = [...items, ...items, ...items, ...items];
 

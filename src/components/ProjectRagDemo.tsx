@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { animateWhileVisible } from '../utils/animate';
 import { Search, Sparkles, Database, FileText, CheckCircle2, ChevronRight, Zap, ArrowRight, Layers, Cpu, Brain } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
+import { useSectionProgress } from '../context/ScrollCameraContext';
 
 export const ProjectRagDemo: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,7 +24,6 @@ export const ProjectRagDemo: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
     let time = 0;
 
     const nodes = [
@@ -36,8 +36,10 @@ export const ProjectRagDemo: React.FC = () => {
 
     const render = () => {
       time += 0.03;
-      const w = (canvas.width = canvas.parentElement?.clientWidth || 700);
-      const h = (canvas.height = 140);
+      const w = canvas.parentElement?.clientWidth || 700;
+      const h = 140;
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
 
       ctx.clearRect(0, 0, w, h);
 
@@ -95,11 +97,10 @@ export const ProjectRagDemo: React.FC = () => {
         ctx.fillText(n.label, nx, ny + 24);
       });
 
-      animId = requestAnimationFrame(render);
     };
 
     render();
-    return () => cancelAnimationFrame(animId);
+    return animateWhileVisible(canvas, render);
   }, []);
 
   const mockDocs = [

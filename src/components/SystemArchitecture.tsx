@@ -432,7 +432,7 @@ export const SystemArchitecture: React.FC<SystemArchitectureProps> = ({ scrollAn
           </div>
 
           {/* Interactive Inspection Mode Tabs */}
-          <div className="flex items-center bg-black/60 border border-white/10 p-1 rounded-xl self-start md:self-auto">
+          <div className="flex-wrap gap-y-1 flex items-center bg-black/60 border border-white/10 p-1 rounded-xl self-start md:self-auto">
             <button
               onClick={() => {
                 sound.playClick(900, 0.02);

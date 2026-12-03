@@ -25,20 +25,14 @@ const NeuralNetworkCanvas = lazy(() =>
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero-section');
-  const [scrollAngle, setScrollAngle] = useState(0);
   const [isCinemaScope, setIsCinemaScope] = useState(false); // letterbox bars are opt-in: switched on, they cover the menu
 
   useEffect(() => {
     let ticking = false;
 
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const newAngle = scrollY * 0.2;
-
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrollAngle(newAngle);
-
           const sectionIds = [
             'hero-section',
             'profile-about',
@@ -103,7 +97,6 @@ export default function App() {
         <CinematicOverlay
           isCinemaScope={isCinemaScope}
           onToggleCinemaScope={handleToggleCinemaScope}
-          scrollAngle={scrollAngle}
         />
 
         {/* Global Navigation Bar */}
@@ -117,7 +110,7 @@ export default function App() {
           
           {/* 01. HERO — Stepped Cascade (KRITARTH -> PORTRAIT -> SAXENA) */}
           <div id="hero-section">
-            <HeroSection scrollAngle={scrollAngle} />
+            <HeroSection />
           </div>
 
           {/* Velocity-Driven Marquee Conveyor Track 01 */}
@@ -131,13 +124,13 @@ export default function App() {
               'RAG ARCHITECTURES',
               'MULTI-AGENT SYSTEMS',
               'GROUNDED AI APPLICATIONS',
-              'CUDA ACCELERATION',
+              'RAPID PROTOTYPING',
             ]}
           />
 
           {/* 02. PROFILE — Act I: The Engineer & 3D Radar Perception */}
           <div id="profile-about">
-            <ProfileSection scrollAngle={scrollAngle} />
+            <ProfileSection />
           </div>
 
           {/* 03. PASS-THROUGH SEQUENCE — DATA -> MODEL -> SYSTEM -> PRODUCT 3D Layer Zoom */}
@@ -147,12 +140,12 @@ export default function App() {
 
           {/* 04. AI IDENTITY SEQUENCE — Act II: 5 Character Arc Shifts */}
           <div id="ai-identity">
-            <AiIdentitySequence scrollAngle={scrollAngle} />
+            <AiIdentitySequence />
           </div>
 
           {/* 05. SELECTED SYSTEMS — Act III: 5 Interactive Case Studies with 3D Stack */}
           <div id="work-case-studies">
-            <ProjectCaseStudies scrollAngle={scrollAngle} />
+            <ProjectCaseStudies />
           </div>
 
           <MoreProjects />
@@ -171,29 +164,29 @@ export default function App() {
 
           {/* 06. SYSTEMS ARCHITECTURE — Act IV: Core Architectural Decisions */}
           <div id="system-architecture">
-            <SystemArchitecture scrollAngle={scrollAngle} />
+            <SystemArchitecture />
           </div>
 
           {/* 07. TECHNOLOGY STACK — Typography Wall & Benchmarks */}
           <div id="tech-stack">
-            <TechStackWall scrollAngle={scrollAngle} />
+            <TechStackWall />
           </div>
 
           {/* 08. NEURAL CORE — 3D WebGL Three.js Particle Mesh */}
           <div id="neural-core">
             <Suspense fallback={<div className="min-h-screen" />}>
-              <NeuralNetworkCanvas scrollAngle={scrollAngle} />
+              <NeuralNetworkCanvas />
             </Suspense>
           </div>
 
           {/* 09. ENGINEERING PHILOSOPHY — Act V: Mathematical Axioms */}
           <div id="philosophy-section">
-            <PhilosophySection scrollAngle={scrollAngle} />
+            <PhilosophySection />
           </div>
 
           {/* 10. THE JOURNEY — Horizontal Chronicle Timeline */}
           <div id="journey-timeline">
-            <JourneyTimeline scrollAngle={scrollAngle} />
+            <JourneyTimeline />
           </div>
 
           {/* 11. INTERACTIVE TERMINAL — KRITARTH@AI-LAB CLI Engine */}
@@ -203,7 +196,7 @@ export default function App() {
 
           {/* 12. CONTACT — Epilogue */}
           <div id="contact-section">
-            <ContactSection scrollAngle={scrollAngle} />
+            <ContactSection />
           </div>
 
           {/* 13. FINAL CLIMAX FRAME */}
