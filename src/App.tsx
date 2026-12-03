@@ -1,208 +1,335 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { ScrollCameraProvider } from './context/ScrollCameraContext';
-import { CustomCursor } from './components/CustomCursor';
-import { Navigation } from './components/Navigation';
-import { CinematicOverlay } from './components/CinematicOverlay';
-import { HeroSection } from './components/HeroSection';
-import { VelocityMarquee } from './components/VelocityMarquee';
-import { ProfileSection } from './components/ProfileSection';
-import { DataModelSystemSequence } from './components/DataModelSystemSequence';
-import { AiIdentitySequence } from './components/AiIdentitySequence';
-import { ProjectCaseStudies } from './components/ProjectCaseStudies';
-import { SystemArchitecture } from './components/SystemArchitecture';
-import { TechStackWall } from './components/TechStackWall';
-import { MoreProjects } from './components/MoreProjects';
-import { PhilosophySection } from './components/PhilosophySection';
-import { JourneyTimeline } from './components/JourneyTimeline';
-import { InteractiveTerminal } from './components/InteractiveTerminal';
-import { ContactSection } from './components/ContactSection';
-import { FinalFrame } from './components/FinalFrame';
+import React, { useEffect, useRef, useState } from 'react';
+import photo from './assets/images/kritarth_photo.webp';
+import { EMAIL, EXPERIENCE, FAQ, GITHUB, LEADERSHIP, LINKEDIN, MORE, PROJECTS, RESUME, SKILLS, WORDS } from './content';
 
-// The 3D scene is the heaviest part of the site, so it is downloaded separately.
-const NeuralNetworkCanvas = lazy(() =>
-  import('./components/NeuralNetworkCanvas').then((m) => ({ default: m.NeuralNetworkCanvas }))
-);
+const out = { target: '_blank', rel: 'noreferrer' } as const;
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function App() {
-  const [activeSection, setActiveSection] = useState('hero-section');
-  const [isCinemaScope, setIsCinemaScope] = useState(false); // letterbox bars are opt-in: switched on, they cover the menu
+/** Types text out letter by letter. */
+const Typed: React.FC<{ text: string }> = ({ text }) => {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (calm()) {
+      setCount(text.length);
+      return;
+    }
+    setCount(0);
+    const timer = setInterval(() => setCount((c) => (c >= text.length ? (clearInterval(timer), c) : c + 1)), 22);
+    return () => clearInterval(timer);
+  }, [text]);
+  return (
+    <>
+      <span className="sr">{text}</span>
+      <span aria-hidden="true">{text.slice(0, count)}</span>
+      <i className="caret" aria-hidden="true" />
+    </>
+  );
+};
+
+/** The last word of the headline keeps changing. */
+const Rotating: React.FC = () => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (calm()) return;
+    const timer = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2600);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <em key={i} className="word">
+      {WORDS[i]}
+    </em>
+  );
+};
+
+const Reveal: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        el.classList.add('in');
+        seen.disconnect();
+      },
+      { threshold: 0.08 }
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
+};
+
+/** Project cards pile up as you scroll, while a guide explains the one on top. */
+const Work: React.FC = () => {
+  const [active, setActive] = useState(0);
+  const slots = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const sectionIds = [
-            'hero-section',
-            'profile-about',
-            'data-model-system',
-            'ai-identity',
-            'work-case-studies',
-            'system-architecture',
-            'tech-stack',
-            'neural-core',
-            'philosophy-section',
-            'journey-timeline',
-            'terminal-section',
-            'contact-section',
-          ];
-
-          for (const id of sectionIds) {
-            const element = document.getElementById(id);
-            if (element) {
-              const rect = element.getBoundingClientRect();
-              if (rect.top <= 250 && rect.bottom >= 250) {
-                setActiveSection(id);
-                break;
-              }
-            }
-          }
-
-          ticking = false;
-        });
-        ticking = true;
-      }
+    let waiting = false;
+    const update = () => {
+      waiting = false;
+      let current = 0;
+      slots.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.55) current = i;
+      });
+      setActive(current);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleOpenTerminal = () => {
-    const terminalEl = document.getElementById('terminal-section');
-    if (terminalEl) {
-      terminalEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleToggleCinemaScope = () => {
-    setIsCinemaScope(!isCinemaScope);
-  };
+  const project = PROJECTS[active];
 
   return (
-    <ScrollCameraProvider>
-      <div
-        className={`min-h-screen bg-[#050505] text-[#FFFFFF] relative overflow-x-hidden selection:bg-[#E50914] selection:text-white transition-all duration-700 ${
-          isCinemaScope ? 'pt-10 sm:pt-14 pb-10 sm:pb-14' : ''
-        }`}
-      >
-        {/* Custom Cinematic Cursor with Smooth Tracking */}
-        <CustomCursor />
-
-        {/* Global 35mm film grain noise overlay */}
-        <div className="fixed inset-0 pointer-events-none z-50 film-grain opacity-40" />
-
-        {/* Clean Anamorphic Letterbox Bars & Telemetry */}
-        <CinematicOverlay
-          isCinemaScope={isCinemaScope}
-          onToggleCinemaScope={handleToggleCinemaScope}
-        />
-
-        {/* Global Navigation Bar */}
-        <Navigation onOpenTerminal={handleOpenTerminal} activeSection={activeSection} />
-
-        {/* 
-          CLEAN, INTUITIVE SCROLL CONTAINER:
-          Clean, natural, buttery-smooth vertical scrolling without confusing container rotations!
-        */}
-        <main className="w-full flex flex-col">
-          
-          {/* 01. HERO — Stepped Cascade (KRITARTH -> PORTRAIT -> SAXENA) */}
-          <div id="hero-section">
-            <HeroSection />
+    <section id="work" className="work">
+      <div className="wrap work-grid">
+        <aside className="guide">
+          <div className="guide-inner">
+            <div className="bubble" aria-live="polite">
+              <b>KRITARTH</b>
+              <p>
+                <Typed text={project.says} />
+              </p>
+            </div>
+            <img src={photo} alt="" />
           </div>
+        </aside>
 
-          {/* Velocity-Driven Marquee Conveyor Track 01 */}
-          <VelocityMarquee
-            theme="dark"
-            items={[
-              'MACHINE LEARNING',
-              'ARTIFICIAL INTELLIGENCE',
-              'COMPUTER VISION',
-              'NLP & LLM PIPELINES',
-              'RAG ARCHITECTURES',
-              'MULTI-AGENT SYSTEMS',
-              'GROUNDED AI APPLICATIONS',
-              'RAPID PROTOTYPING',
-            ]}
-          />
+        <div className="stack">
+          <header className="work-head">
+            <p className="kicker">
+              Selected work · {active + 1} / {PROJECTS.length}
+            </p>
+            <h2 key={active} className="swap">
+              {project.headline[0]} <em>{project.headline[1]}</em>
+            </h2>
+          </header>
 
-          {/* 02. PROFILE — Act I: The Engineer & 3D Radar Perception */}
-          <div id="profile-about">
-            <ProfileSection />
-          </div>
-
-          {/* 03. PASS-THROUGH SEQUENCE — DATA -> MODEL -> SYSTEM -> PRODUCT 3D Layer Zoom */}
-          <div id="data-model-system">
-            <DataModelSystemSequence />
-          </div>
-
-          {/* 04. AI IDENTITY SEQUENCE — Act II: 5 Character Arc Shifts */}
-          <div id="ai-identity">
-            <AiIdentitySequence />
-          </div>
-
-          {/* 05. SELECTED SYSTEMS — Act III: 5 Interactive Case Studies with 3D Stack */}
-          <div id="work-case-studies">
-            <ProjectCaseStudies />
-          </div>
-
-          <MoreProjects />
-
-          {/* Velocity-Driven Marquee Conveyor Track 02 */}
-          <VelocityMarquee
-            theme="light"
-            items={[
-              'PRODUCTION-GRADE AI',
-              'BUILT END TO END',
-              'FIRST-PRINCIPLES COMPUTER SCIENCE',
-              'DETERMINISTIC ARCHITECTURE',
-              'AUTONOMOUS EDGE SYSTEMS',
-            ]}
-          />
-
-          {/* 06. SYSTEMS ARCHITECTURE — Act IV: Core Architectural Decisions */}
-          <div id="system-architecture">
-            <SystemArchitecture />
-          </div>
-
-          {/* 07. TECHNOLOGY STACK — Typography Wall & Benchmarks */}
-          <div id="tech-stack">
-            <TechStackWall />
-          </div>
-
-          {/* 08. NEURAL CORE — 3D WebGL Three.js Particle Mesh */}
-          <div id="neural-core">
-            <Suspense fallback={<div className="min-h-screen" />}>
-              <NeuralNetworkCanvas />
-            </Suspense>
-          </div>
-
-          {/* 09. ENGINEERING PHILOSOPHY — Act V: Mathematical Axioms */}
-          <div id="philosophy-section">
-            <PhilosophySection />
-          </div>
-
-          {/* 10. THE JOURNEY — Horizontal Chronicle Timeline */}
-          <div id="journey-timeline">
-            <JourneyTimeline />
-          </div>
-
-          {/* 11. INTERACTIVE TERMINAL — KRITARTH@AI-LAB CLI Engine */}
-          <div id="terminal-section">
-            <InteractiveTerminal />
-          </div>
-
-          {/* 12. CONTACT — Epilogue */}
-          <div id="contact-section">
-            <ContactSection />
-          </div>
-
-          {/* 13. FINAL CLIMAX FRAME */}
-          <FinalFrame />
-        </main>
+          {PROJECTS.map((p, i) => (
+            <article key={p.title} ref={(el) => void (slots.current[i] = el)} className="project" style={{ '--i': i } as React.CSSProperties}>
+              <div className="project-text">
+                <h3>{p.title}</h3>
+                <p className="tags">{p.tags}</p>
+                <p>{p.text}</p>
+                <ul className="chips">
+                  {p.tech.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <div className="links">
+                  <a href={p.repo} {...out}>
+                    View code ↗
+                  </a>
+                  {p.demo && (
+                    <a href={p.demo} {...out}>
+                      Live demo ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+              <div className="project-art">
+                {p.image ? (
+                  <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+                ) : (
+                  <ol className="flow" aria-label={`How ${p.title} works`}>
+                    {p.flow!.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </ScrollCameraProvider>
+    </section>
+  );
+};
+
+export default function App() {
+  const bar = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <>
+      <div ref={bar} className="progress" aria-hidden="true" />
+      <nav aria-label="Sections">
+        <a href="#top" className="brand">
+          KS
+        </a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <header id="top" className="hero wrap">
+        <p className="kicker">Kritarth Saxena · AI Engineer</p>
+        <h1>
+          I build AI systems
+          <br />
+          you can <Rotating />
+        </h1>
+        <p className="lead">Generative AI, RAG and agentic systems in Python, measured with tests and evaluation.</p>
+        <div className="actions">
+          <a className="btn" href="#work">
+            View my work ↓
+          </a>
+          <a className="btn solid" href={RESUME} {...out}>
+            Resume ↗
+          </a>
+        </div>
+        <div className="portrait">
+          <img src={photo} alt="Kritarth Saxena" />
+        </div>
+      </header>
+
+      <main>
+        <Work />
+
+        <section id="experience" className="wrap block">
+          <p className="kicker">Experience</p>
+          <h2>
+            Where I’ve <em>worked.</em>
+          </h2>
+          {EXPERIENCE.map((job, i) => (
+            <Reveal key={job.company} className="job">
+              <span className="num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{job.company}</h3>
+                <p className="tags">
+                  {job.role} · {job.when}
+                </p>
+              </div>
+              <ul>
+                {job.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+          <h2 className="small">
+            Teams I’ve <em>led.</em>
+          </h2>
+          <div className="cards two">
+            {LEADERSHIP.map((l) => (
+              <Reveal key={l.title} className="card">
+                <h3>{l.title}</h3>
+                <p className="tags">{l.when}</p>
+                <p>{l.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section id="more" className="tint">
+          <div className="wrap block">
+            <p className="kicker">More on GitHub</p>
+            <h2>
+              Other things I’ve <em>made.</em>
+            </h2>
+            <div className="cards">
+              {MORE.map((m) => (
+                <Reveal key={m.repo} className="card">
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                  <div className="links">
+                    <a href={`${GITHUB}/${m.repo}`} {...out}>
+                      Code ↗
+                    </a>
+                    {m.demo && (
+                      <a href={m.demo} {...out}>
+                        Live demo ↗
+                      </a>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="wrap block">
+          <p className="kicker">Skills and education</p>
+          <h2>
+            What I <em>work with.</em>
+          </h2>
+          <div className="cards">
+            {SKILLS.map(([group, items]) => (
+              <Reveal key={group} className="card">
+                <h3>{group}</h3>
+                <ul className="chips">
+                  {items.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+            <Reveal className="card">
+              <h3>Education</h3>
+              <p>B.Tech, Computer Science & Engineering, Graphic Era (Deemed to be University), Dehradun. 2022 – 2026, CGPA 7.0.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="faq" className="wrap block narrow">
+          <p className="kicker">FAQ</p>
+          <h2>
+            Quick <em>answers.</em>
+          </h2>
+          {FAQ.map(([q, a]) => (
+            <details key={q} name="faq">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
+      </main>
+
+      <footer id="contact">
+        <div className="wrap block">
+          <p className="kicker">Contact</p>
+          <h2>
+            Let’s build something <em>that holds up.</em>
+          </h2>
+          <a className="mail" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+          <div className="links">
+            <a href={GITHUB} {...out}>
+              GitHub ↗
+            </a>
+            <a href={LINKEDIN} {...out}>
+              LinkedIn ↗
+            </a>
+            <a href={RESUME} {...out}>
+              Resume ↗
+            </a>
+            <a href="#top">Back to top ↑</a>
+          </div>
+          <p className="fine">© 2026 Kritarth Saxena</p>
+        </div>
+      </footer>
+    </>
   );
 }
