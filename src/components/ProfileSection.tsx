@@ -88,7 +88,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
 
       // 3. Simulated Detected LiDAR Clusters
       const blips = [
-        { r: radius * 0.4, a: 1.2, label: 'OBSTACLE_01 [CARLA]' },
+        { r: radius * 0.4, a: 1.2, label: 'OBSTACLE_01' },
         { r: radius * 0.75, a: 3.4, label: 'LANE_POLYNOMIAL' },
         { r: radius * 0.55, a: 5.1, label: 'PEDESTRIAN_ROI' },
         { r: radius * 0.85, a: 2.1, label: 'EDGE_GPU_NODE' },
@@ -229,7 +229,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                 <div className="space-y-2">
                   <div className="text-[#E50914] font-bold">PERCEPTION_PIPELINE: ACTIVE</div>
                   <p className="text-gray-300">
-                    Object detection and lane trajectory estimation for self-driving experiments in the CARLA simulator.
+                    Image classification with transfer learning, with Grad-CAM to show what the model looked at.
                   </p>
                 </div>
               )}
@@ -243,9 +243,9 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
               )}
               {activeTelemetry === 'systems' && (
                 <div className="space-y-2">
-                  <div className="text-[#E50914] font-bold">SYSTEMS_VM: DETERMINISTIC COMPILER</div>
+                  <div className="text-[#E50914] font-bold">AGENT_PIPELINES: CONTROLLED</div>
                   <p className="text-gray-300">
-                    Built a complete C compiler runtime from scratch featuring DFA lexical scanning, recursive descent AST parsing, symbol table scoping, and 3AC intermediate code generation.
+                    Multi-agent pipelines with typed stage contracts, tool allowlists and verification gates.
                   </p>
                 </div>
               )}
@@ -394,16 +394,16 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                         <span className="text-white font-bold">ML / CV / NLP / RAG</span>
                       </div>
                       <div className="bg-white/5 p-2 rounded border border-white/5">
-                        <span className="text-gray-400 block">SIMULATOR ENGINE</span>
-                        <span className="text-white font-bold">CARLA 0.9.15</span>
+                        <span className="text-gray-400 block">AGENT SYSTEMS</span>
+                        <span className="text-white font-bold">LANGGRAPH / FASTAPI</span>
                       </div>
                       <div className="bg-white/5 p-2 rounded border border-white/5">
-                        <span className="text-gray-400 block">TENSOR PRECISION</span>
-                        <span className="text-[#E50914] font-bold">INT8 / FP16 TENSORRT</span>
+                        <span className="text-gray-400 block">RETRIEVAL</span>
+                        <span className="text-[#E50914] font-bold">BM25 + EMBEDDINGS</span>
                       </div>
                       <div className="bg-white/5 p-2 rounded border border-white/5">
-                        <span className="text-gray-400 block">COMPILER RUNTIME</span>
-                        <span className="text-white font-bold">DFA / AST / 3AC C VM</span>
+                        <span className="text-gray-400 block">FRONTEND</span>
+                        <span className="text-white font-bold">NEXT.JS / REACT</span>
                       </div>
                     </div>
 
@@ -416,7 +416,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                         &gt; Readiness: <span className="text-green-400">Immediate Deployment</span>
                       </div>
                       <div className="text-white">
-                        &gt; Target: High-throughput Autonomous & AI Architectures
+                        &gt; Target: Grounded AI applications & agent systems
                       </div>
                     </div>
                   </div>

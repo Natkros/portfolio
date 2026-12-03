@@ -129,8 +129,8 @@ export default function App() {
               'COMPUTER VISION',
               'NLP & LLM PIPELINES',
               'RAG ARCHITECTURES',
-              'AUTONOMOUS CARLA VEHICLES',
-              'C COMPILER ENGINES',
+              'MULTI-AGENT SYSTEMS',
+              'GROUNDED AI APPLICATIONS',
               'CUDA ACCELERATION',
             ]}
           />

@@ -1,11 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { ExternalLink, Github, ChevronRight, Layers, ArrowUpRight, CheckCircle2, Film, Sparkles, Zap, Eye, Brain } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
-import { ProjectBugAnalyzer } from './ProjectBugAnalyzer';
-import { ProjectCarlaVision } from './ProjectCarlaVision';
 import { ProjectRagDemo } from './ProjectRagDemo';
 import { ProjectResumeAnalyzer } from './ProjectResumeAnalyzer';
-import { ProjectCompiler } from './ProjectCompiler';
 import { sound } from '../utils/audio';
 import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
 
@@ -42,18 +39,17 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
 
   const renderInteractiveEngine = (id: string) => {
     switch (id) {
-      case 'bug-analyzer':
-        return <ProjectBugAnalyzer />;
-      case 'autonomous-driving':
-        return <ProjectCarlaVision />;
       case 'rag-intelligence':
         return <ProjectRagDemo />;
       case 'resume-analyzer':
         return <ProjectResumeAnalyzer />;
-      case 'c-compiler':
-        return <ProjectCompiler />;
       default:
-        return <ProjectBugAnalyzer />;
+        return activeProject.image ? (
+          <figure className="bg-[#0A0A0C] border border-white/10 rounded-2xl p-3 sm:p-4">
+            <img src={activeProject.image} alt={`${activeProject.title} screenshot`} loading="lazy" className="w-full h-auto rounded-xl" />
+            <figcaption className="font-mono text-[10px] text-gray-500 pt-3">SCREENSHOT FROM THE PROJECT REPOSITORY</figcaption>
+          </figure>
+        ) : null;
     }
   };
 
@@ -228,6 +224,12 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
                 {activeProject.overview}
               </p>
               <div className="flex items-center space-x-4 pt-2">
+                {activeProject.demoUrl && (
+                  <a href={activeProject.demoUrl} target="_blank" rel="noreferrer" data-cursor="button" className="flex items-center space-x-2 font-mono text-xs text-[#E50914] hover:text-white transition-colors">
+                    <ExternalLink className="w-4 h-4" />
+                    <span>LIVE DEMO</span>
+                  </a>
+                )}
                 {activeProject.githubUrl ? (
                 <a
                   href={activeProject.githubUrl}
@@ -317,7 +319,7 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
               </div>
 
               <div className="mt-6 pt-4 border-t border-white/10 font-mono text-[10px] text-gray-500 flex justify-between">
-                <span>DEMO ABOVE IS ILLUSTRATIVE</span>
+                <span>DETAILS FROM THE REPOSITORY</span>
                 <span className="text-[#E50914]">CS_AI_STANDARDS</span>
               </div>
             </div>

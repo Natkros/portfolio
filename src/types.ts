@@ -11,6 +11,7 @@ export interface Project {
   results: string[];
   githubUrl?: string;
   demoUrl?: string;
+  image?: string;
 }
 
 export interface PipelineStage {

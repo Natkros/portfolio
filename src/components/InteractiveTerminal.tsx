@@ -54,7 +54,7 @@ export const InteractiveTerminal: React.FC = () => {
       case 'work':
         newLines.push({
           type: 'output',
-          text: '1. AI Bug Analyzer (bug prediction from code metrics)\n2. Autonomous Driving (CARLA simulator vision & path planning)\n3. Multimodal RAG (hybrid retrieval with page-level citations)\n4. AI Resume Analyzer (explainable resume-job matching)\n5. C Compiler (lexer, recursive descent parser & symbol table)\nMore: https://github.com/Natkros',
+          text: '1. ForgeAI (multi-agent software engineering platform)\n2. Multi-Agent Research (auditable decision reports)\n3. Multimodal RAG (hybrid retrieval with page-level citations)\n4. AI Resume Analyzer (explainable resume-job matching)\n5. InterviewOS (resume-grounded interview coach)\nMore: https://github.com/Natkros',
         });
         break;
 
