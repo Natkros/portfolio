@@ -152,7 +152,7 @@ export const ProjectRagDemo: React.FC = () => {
             768-D FAISS HNSW
           </span>
         </div>
-        <div className="text-[10px] text-gray-400">GROUNDEDNESS: 98.4% // 0 HALLUCINATION</div>
+        <div className="text-[10px] text-gray-400">ILLUSTRATIVE DEMO</div>
       </div>
 
       {/* 
@@ -218,14 +218,14 @@ export const ProjectRagDemo: React.FC = () => {
           <div className="lg:col-span-5 bg-black/90 border border-white/15 p-5 rounded-xl space-y-4">
             <div className="flex items-center space-x-2 text-[#E50914] text-xs font-bold border-b border-white/10 pb-2">
               <Sparkles className="w-4 h-4" />
-              <span>GROUNDED SYNTHESIS (NO HALLUCINATION)</span>
+              <span>GROUNDED SYNTHESIS (EXAMPLE)</span>
             </div>
             <p className="text-xs text-gray-300 font-sans leading-relaxed">
-              Kritarth achieves <strong>60 FPS edge inference</strong> on NVIDIA Jetson by quantizing YOLOv8 backbones to INT8 precision with TensorRT, paired with asynchronous shared-memory queues and voxel clustering on 128-beam LiDAR point clouds.
+              Retrieval first finds the most relevant passages, then the model writes an answer <strong>using only those passages</strong> and points back to them.
             </p>
             <div className="font-mono text-[9px] text-gray-500 pt-2 border-t border-white/10 flex justify-between">
-              <span>LATENCY: 1.2 MS</span>
-              <span className="text-green-400">VERIFIED CONTEXT MATCH</span>
+              <span>SAMPLE DATA</span>
+              <span className="text-green-400">CONTEXT MATCH</span>
             </div>
           </div>
         </div>

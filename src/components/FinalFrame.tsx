@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
 import { Cpu, Sparkles, Terminal, ArrowUp, Zap, ShieldCheck } from 'lucide-react';
 import { sound } from '../utils/audio';
-import kritarthPhoto from '../assets/images/kritarth_photo.png';
+import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 export const FinalFrame: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);

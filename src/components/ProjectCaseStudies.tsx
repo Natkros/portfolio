@@ -83,11 +83,11 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
             ACT III
           </span>
           <span className="font-mono text-xs tracking-[0.25em] uppercase font-semibold text-gray-400">
-            CINEMATIC CASE STUDIES // 5 PRODUCTION SYSTEMS
+            CINEMATIC CASE STUDIES // 5 SELECTED SYSTEMS
           </span>
         </div>
         <div className="font-mono text-xs tracking-widest text-[#E50914]">
-          5_VERIFIABLE_ARCHITECTURES
+          5_ARCHITECTURES
         </div>
       </div>
 
@@ -228,6 +228,7 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
                 {activeProject.overview}
               </p>
               <div className="flex items-center space-x-4 pt-2">
+                {activeProject.githubUrl ? (
                 <a
                   href={activeProject.githubUrl}
                   target="_blank"
@@ -239,6 +240,9 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
                   <span>VIEW REPOSITORY SOURCE</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
+                ) : (
+                  <span className="font-mono text-xs text-gray-500">SOURCE NOT PUBLISHED</span>
+                )}
               </div>
             </div>
           </div>
@@ -300,7 +304,7 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
               <div>
                 <div className="flex items-center space-x-2 font-mono text-xs text-gray-400 mb-4 pb-2 border-b border-white/10">
                   <CheckCircle2 className="w-4 h-4 text-green-400" />
-                  <span className="text-white font-bold">MEASURABLE ENGINEERING RESULTS</span>
+                  <span className="text-white font-bold">ENGINEERING HIGHLIGHTS</span>
                 </div>
                 <div className="space-y-3">
                   {activeProject.results.map((res, i) => (
@@ -313,7 +317,7 @@ export const ProjectCaseStudies: React.FC<ProjectCaseStudiesProps> = ({ scrollAn
               </div>
 
               <div className="mt-6 pt-4 border-t border-white/10 font-mono text-[10px] text-gray-500 flex justify-between">
-                <span>STATUS: PRODUCTION_BENCHMARKED</span>
+                <span>DEMO ABOVE IS ILLUSTRATIVE</span>
                 <span className="text-[#E50914]">CS_AI_STANDARDS</span>
               </div>
             </div>

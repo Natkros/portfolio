@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, Github, Linkedin, FileText, Check, Copy, ArrowUpRight, Send, Sparkles, ShieldCheck } from 'lucide-react';
+import { Mail, Github, FileText, Check, Copy, ArrowUpRight, Send, Sparkles, ShieldCheck } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { CircularDiagonalItem } from './CircularDiagonalMotion';
-import kritarthPhoto from '../assets/images/kritarth_photo.png';
+import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 interface ContactSectionProps {
   scrollAngle?: number;
@@ -28,13 +28,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
     e.preventDefault();
     if (!name || !email || !message) return;
     sound.playPulseSound();
+    // This site has no mail server, so open the visitor's own email app with the message filled in.
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
     setSubmitted(true);
-    setTimeout(() => {
-      setName('');
-      setEmail('');
-      setMessage('');
-      setSubmitted(false);
-    }, 4000);
+    setTimeout(() => setSubmitted(false), 8000);
   };
 
   return (
@@ -130,23 +129,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                 <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#E50914] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
               </a>
 
-              {/* LinkedIn */}
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => sound.playClick(800, 0.02)}
-                className="flex items-center justify-between p-4 bg-neutral-50 border border-black/15 rounded-xl hover:border-[#E50914] hover:shadow-lg transition-all cursor-pointer group"
-              >
-                <div>
-                  <span className="text-[10px] text-neutral-500 block uppercase">PROFESSIONAL NETWORK</span>
-                  <span className="font-bold text-black group-hover:text-[#E50914]">
-                    LINKEDIN PROFILE
-                  </span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#E50914] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
-              </a>
-
               {/* Resume */}
               <a
                 href="#terminal-section"
@@ -160,7 +142,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                 <div>
                   <span className="text-[10px] text-neutral-500 block uppercase">CURRICULUM VITAE</span>
                   <span className="font-bold text-black group-hover:text-[#E50914]">
-                    SYSTEMS DOSSIER / CLI
+                    INTERACTIVE TERMINAL
                   </span>
                 </div>
                 <FileText className="w-4 h-4 text-neutral-400 group-hover:text-[#E50914] shrink-0" />
@@ -178,7 +160,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                   SEND TRANSMISSION
                 </span>
                 <span className="font-mono text-[10px] text-gray-400">
-                  RESPONSE: &lt; 24 HOURS
+                  VIA YOUR EMAIL APP
                 </span>
               </div>
 
@@ -186,10 +168,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                 <div className="py-12 text-center space-y-3 font-mono">
                   <Sparkles className="w-8 h-8 text-[#E50914] mx-auto animate-bounce" />
                   <h4 className="font-syne font-bold text-xl text-white">
-                    TRANSMISSION DISPATCHED
+                    ONE MORE STEP
                   </h4>
                   <p className="text-xs text-gray-300">
-                    Your message has been encoded and forwarded to Kritarth Saxena.
+                    Your email app should open with the message ready. Press send there, or write to {emailAddress}.
                   </p>
                 </div>
               ) : (
@@ -240,7 +222,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ scrollAngle = 0 
                     type="submit"
                     className="w-full flex items-center justify-center space-x-2 bg-[#E50914] hover:bg-[#FF2E36] text-white font-bold py-3.5 rounded-xl transition-all shadow-lg cursor-pointer"
                   >
-                    <span>TRANSMIT MESSAGE</span>
+                    <span>OPEN IN EMAIL APP</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>

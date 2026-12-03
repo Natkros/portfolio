@@ -52,7 +52,7 @@ async def predict_async(payload: RequestPayload):
     # FIXED: Offloaded heavy inference to non-blocking worker threadpool
     result = await asyncio.to_thread(heavy_ml_inference, payload.data)
     return {"pred": result}`,
-      analysis: 'Blocking synchronous CPU/GPU call halts the asynchronous event loop, increasing P99 latency by 850%.',
+      analysis: 'Blocking synchronous CPU/GPU call halts the asynchronous event loop, so other requests have to wait.',
       confidence: 97.9,
     },
   };
@@ -87,10 +87,10 @@ async def predict_async(payload: RequestPayload):
         <div className="flex items-center space-x-3">
           <Terminal className="w-5 h-5 text-[#E50914]" />
           <span className="text-xs text-white font-bold tracking-widest">
-            AI_BUG_ANALYZER // AST_PARSER_V2
+            AI_BUG_ANALYZER // CODE_REVIEW_DEMO
           </span>
           <span className="text-[10px] bg-white/5 border border-white/10 text-gray-400 px-2 py-0.5 rounded">
-            99.4% FIX SYNTHESIS ACCURACY
+            ILLUSTRATIVE DEMO
           </span>
         </div>
 
@@ -140,7 +140,7 @@ async def predict_async(payload: RequestPayload):
           <div className="flex justify-between items-center text-[10px] text-gray-500 pb-2 border-b border-white/10 mb-3">
             <span>SYNTHESIZED_PATCH_OUTPUT</span>
             <span className="text-green-400 font-bold">
-              {currentSnippet.confidence}% CONFIDENCE
+              EXAMPLE FINDING
             </span>
           </div>
 

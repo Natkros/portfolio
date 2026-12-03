@@ -150,7 +150,7 @@ export const ProjectCarlaVision: React.FC = () => {
             </span>
           </div>
           <span className="text-[10px] bg-green-950/60 text-green-400 border border-green-500/30 px-2 py-0.5 rounded font-bold">
-            60 FPS INT8
+            ILLUSTRATIVE DEMO
           </span>
         </div>
 
@@ -216,8 +216,8 @@ export const ProjectCarlaVision: React.FC = () => {
         </div>
 
         <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-lg text-[10px] text-white text-right pointer-events-none">
-          <span className="text-gray-500 block text-[8px]">COLLISION PROBABILITY</span>
-          <span className="font-bold text-green-400">0.00% [SAFE TRAJECTORY]</span>
+          <span className="text-gray-500 block text-[8px]">TRAJECTORY</span>
+          <span className="font-bold text-green-400">SIMULATED</span>
         </div>
       </div>
 

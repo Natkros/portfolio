@@ -217,7 +217,7 @@ export const SystemArchitecture: React.FC<SystemArchitectureProps> = ({ scrollAn
           if (next === SYSTEM_PIPELINE.length - 1) {
             setIsSimulating(false);
             setSimulationLog((logs) => [
-              `[${new Date().toLocaleTimeString()}] PIPELINE COMPLETE: 100% VERIFIED THROUGH TELEMETRY GATE.`,
+              `[${new Date().toLocaleTimeString()}] PIPELINE COMPLETE: SIMULATION FINISHED.`,
               ...logs,
             ]);
           }
@@ -571,7 +571,7 @@ export const SystemArchitecture: React.FC<SystemArchitectureProps> = ({ scrollAn
             <div className="flex items-center justify-between font-mono text-xs text-gray-400">
               <span className="text-white font-bold flex items-center space-x-2">
                 <Terminal className="w-4 h-4 text-[#E50914]" />
-                <span>PRODUCTION PIPELINE IMPLEMENTATION ({extended.codeLang.toUpperCase()})</span>
+                <span>ILLUSTRATIVE PIPELINE EXAMPLE ({extended.codeLang.toUpperCase()})</span>
               </span>
               <span className="text-gray-500">STAGE // 0{simulationIndex + 1}</span>
             </div>

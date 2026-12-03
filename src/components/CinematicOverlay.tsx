@@ -33,7 +33,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
     <>
       {/* Top Anamorphic Letterbox Bar (when cinema scope active) */}
       <div
-        className={`fixed top-0 left-0 w-full bg-black z-40 transition-all duration-700 pointer-events-none ${
+        className={`fixed top-0 left-0 w-full bg-black z-40 overflow-hidden transition-all duration-700 pointer-events-none ${
           isCinemaScope ? 'h-10 sm:h-14 border-b border-white/10' : 'h-0'
         }`}
       >
@@ -49,7 +49,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
 
       {/* Bottom Anamorphic Letterbox Bar */}
       <div
-        className={`fixed bottom-0 left-0 w-full bg-black z-40 transition-all duration-700 pointer-events-none ${
+        className={`fixed bottom-0 left-0 w-full bg-black z-40 overflow-hidden transition-all duration-700 pointer-events-none ${
           isCinemaScope ? 'h-10 sm:h-14 border-t border-white/10' : 'h-0'
         }`}
       >
@@ -61,7 +61,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
       </div>
 
       {/* Right Fixed Circular Motion Reel HUD (Spins dynamically as user scrolls) */}
-      <div className="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center space-y-3 pointer-events-none">
+      <div className="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden 2xl:flex flex-col items-center space-y-3 pointer-events-none">
         {/* Rotating Circular Film Reel Dial */}
         <div className="relative w-16 h-16 flex items-center justify-center pointer-events-auto group">
           {/* Outer Film Sprocket Ring (Rotates with scroll angle) */}

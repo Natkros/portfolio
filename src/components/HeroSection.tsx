@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Sparkles, ArrowDown, Play, Film, Cpu, Zap, Activity, Orbit, ShieldCheck } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { useScrollCamera } from '../context/ScrollCameraContext';
-import kritarthPhoto from '../assets/images/kritarth_photo.png';
+import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 interface HeroSectionProps {
   scrollAngle?: number;
@@ -240,7 +240,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ scrollAngle = 0 }) => 
                     </span>
                   </div>
                   <span className="font-mono text-[8px] text-[#E50914] font-bold">
-                    99.8% ACC
+                    OPEN TO WORK
                   </span>
                 </div>
               </div>

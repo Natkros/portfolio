@@ -150,6 +150,7 @@ export const ProjectResumeAnalyzer: React.FC = () => {
 
           {/* Granular Pipeline Scores */}
           <div className="space-y-2 pt-2">
+            <div className="text-[10px] text-gray-500">SAMPLE SCORES — ILLUSTRATIVE DEMO</div>
             <div>
               <div className="flex justify-between text-xs text-gray-300 mb-1">
                 <span>Technical Keyword Density</span>

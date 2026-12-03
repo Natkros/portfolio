@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ScrollCameraProvider } from './context/ScrollCameraContext';
 import { CustomCursor } from './components/CustomCursor';
 import { Navigation } from './components/Navigation';
@@ -11,17 +11,22 @@ import { AiIdentitySequence } from './components/AiIdentitySequence';
 import { ProjectCaseStudies } from './components/ProjectCaseStudies';
 import { SystemArchitecture } from './components/SystemArchitecture';
 import { TechStackWall } from './components/TechStackWall';
-import { NeuralNetworkCanvas } from './components/NeuralNetworkCanvas';
+import { MoreProjects } from './components/MoreProjects';
 import { PhilosophySection } from './components/PhilosophySection';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { ContactSection } from './components/ContactSection';
 import { FinalFrame } from './components/FinalFrame';
 
+// The 3D scene is the heaviest part of the site, so it is downloaded separately.
+const NeuralNetworkCanvas = lazy(() =>
+  import('./components/NeuralNetworkCanvas').then((m) => ({ default: m.NeuralNetworkCanvas }))
+);
+
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero-section');
   const [scrollAngle, setScrollAngle] = useState(0);
-  const [isCinemaScope, setIsCinemaScope] = useState(true);
+  const [isCinemaScope, setIsCinemaScope] = useState(false); // letterbox bars are opt-in: switched on, they cover the menu
 
   useEffect(() => {
     let ticking = false;
@@ -150,12 +155,14 @@ export default function App() {
             <ProjectCaseStudies scrollAngle={scrollAngle} />
           </div>
 
+          <MoreProjects />
+
           {/* Velocity-Driven Marquee Conveyor Track 02 */}
           <VelocityMarquee
             theme="light"
             items={[
               'PRODUCTION-GRADE AI',
-              'ZERO LATENCY BOTTLENECK',
+              'BUILT END TO END',
               'FIRST-PRINCIPLES COMPUTER SCIENCE',
               'DETERMINISTIC ARCHITECTURE',
               'AUTONOMOUS EDGE SYSTEMS',
@@ -174,7 +181,9 @@ export default function App() {
 
           {/* 08. NEURAL CORE — 3D WebGL Three.js Particle Mesh */}
           <div id="neural-core">
-            <NeuralNetworkCanvas scrollAngle={scrollAngle} />
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <NeuralNetworkCanvas scrollAngle={scrollAngle} />
+            </Suspense>
           </div>
 
           {/* 09. ENGINEERING PHILOSOPHY — Act V: Mathematical Axioms */}

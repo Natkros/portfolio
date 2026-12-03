@@ -3,7 +3,7 @@ import { Eye, ShieldAlert, Cpu, Terminal, Compass, Zap, Sparkles, Activity, Shie
 import { sound } from '../utils/audio';
 import { useScrollCamera, useSectionProgress } from '../context/ScrollCameraContext';
 import { MaskedHeading, KineticDualLine } from './KineticTypography';
-import kritarthPhoto from '../assets/images/kritarth_photo.png';
+import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 interface ProfileSectionProps {
   scrollAngle?: number;
@@ -229,7 +229,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                 <div className="space-y-2">
                   <div className="text-[#E50914] font-bold">PERCEPTION_PIPELINE: ACTIVE</div>
                   <p className="text-gray-300">
-                    Real-time object detection and lane trajectory estimation in CARLA simulation at 60 FPS using TensorRT INT8 optimization and 128-beam LiDAR point-cloud clustering.
+                    Object detection and lane trajectory estimation for self-driving experiments in the CARLA simulator.
                   </p>
                 </div>
               )}
@@ -237,7 +237,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                 <div className="space-y-2">
                   <div className="text-[#E50914] font-bold">VECTOR_INDEX: 768-D EMBEDDINGS</div>
                   <p className="text-gray-300">
-                    Hierarchical semantic document chunking, FAISS vector indexing with cosine similarity scoring, and zero-hallucination grounded context synthesis.
+                    Hierarchical semantic document chunking, FAISS vector indexing with cosine similarity scoring, and answers grounded in the retrieved text.
                   </p>
                 </div>
               )}
@@ -345,15 +345,15 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                     
                     {/* Face Label */}
                     <div className="absolute -top-6 left-0 bg-[#E50914] text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded shadow">
-                      SUBJECT: KRITARTH SAXENA [99.8%]
+                      KRITARTH SAXENA
                     </div>
                   </div>
 
                   {/* Top-Left Telemetry Box */}
                   <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/10 p-2 rounded font-mono text-[9px] space-y-0.5 text-left">
                     <div className="text-[#E50914] font-bold">NODE: AI_SYSTEMS_01</div>
-                    <div className="text-gray-300">FPS: 60 (CUDA INT8)</div>
-                    <div className="text-green-400">STATE: VERIFIED_ENG</div>
+                    <div className="text-gray-300">FOCUS: VISION + RAG</div>
+                    <div className="text-green-400">STATE: BUILDING</div>
                   </div>
 
                   {/* Top-Right Biometric Coordinates */}
@@ -367,9 +367,9 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({ scrollAngle = 0 
                   <div className="absolute bottom-3 inset-x-3 bg-black/85 backdrop-blur-md border border-[#E50914]/40 p-2.5 rounded-lg flex justify-between items-center font-mono text-[10px]">
                     <div className="flex items-center space-x-2">
                       <span className="w-2 h-2 rounded-full bg-green-400 animate-ping" />
-                      <span className="text-white font-bold">LIVE FACIAL & NEURAL TELEMETRY</span>
+                      <span className="text-white font-bold">AI / ML ENGINEER</span>
                     </div>
-                    <span className="text-[#E50914] font-bold">100% OPERATIONAL</span>
+                    <span className="text-[#E50914] font-bold">AVAILABLE</span>
                   </div>
                 </div>
               )}

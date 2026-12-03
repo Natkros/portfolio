@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Terminal as TerminalIcon, Sparkles, CornerDownLeft, X, Minimize2, Maximize2, ShieldCheck, User } from 'lucide-react';
 import { sound } from '../utils/audio';
-import kritarthPhoto from '../assets/images/kritarth_photo.png';
+import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 interface TerminalLine {
   type: 'system' | 'input' | 'output' | 'error';
@@ -37,7 +37,7 @@ export const InteractiveTerminal: React.FC = () => {
       case 'face':
         newLines.push({
           type: 'output',
-          text: 'KRITARTH SAXENA\nTitle: AI / ML Engineer & Computer Science Graduate\nSpecialization: Machine Learning, Computer Vision, NLP, RAG, Autonomous Systems\nLocation: India (Open to Global AI Roles)\nEmail: saxenakritarth0205@gmail.com\nStatus: 100% Operational // Ready for deployment',
+          text: 'KRITARTH SAXENA\nTitle: AI / ML Engineer & Computer Science Graduate\nSpecialization: Machine Learning, Computer Vision, NLP, RAG, Autonomous Systems\nLocation: India (Open to Global AI Roles)\nEmail: saxenakritarth0205@gmail.com\nStatus: Open to AI / ML roles',
           hasAvatar: true,
         });
         break;
@@ -54,7 +54,7 @@ export const InteractiveTerminal: React.FC = () => {
       case 'work':
         newLines.push({
           type: 'output',
-          text: '1. AI Bug Analyzer (NLP AST error detection & automated fix synthesis)\n2. Autonomous Driving (CARLA simulator 60 FPS vision & path planner)\n3. RAG Intelligence (Grounded FAISS vector retrieval & knowledge engine)\n4. AI Resume Analyzer (NLP skill extraction & ATS score matcher)\n5. C Compiler (Full lexer, recursive AST parser & symbol table runtime)',
+          text: '1. AI Bug Analyzer (bug prediction from code metrics)\n2. Autonomous Driving (CARLA simulator vision & path planning)\n3. Multimodal RAG (hybrid retrieval with page-level citations)\n4. AI Resume Analyzer (explainable resume-job matching)\n5. C Compiler (lexer, recursive descent parser & symbol table)\nMore: https://github.com/Natkros',
         });
         break;
 
@@ -68,7 +68,7 @@ export const InteractiveTerminal: React.FC = () => {
       case 'status':
         newLines.push({
           type: 'output',
-          text: '• Cluster: US-EAST / ASIA-SOUTH (Active)\n• Memory Latency: 1.2ms\n• CUDA GPU: Allocated (NVIDIA A100)\n• Integrity Check: 100% PASS',
+          text: '• Availability: Open to AI / ML roles\n• Based in: India\n• Current focus: RAG, agents and computer vision',
         });
         break;
 
@@ -163,7 +163,7 @@ export const InteractiveTerminal: React.FC = () => {
                           <ShieldCheck className="w-3.5 h-3.5 text-green-400" />
                         </div>
                         <div className="text-[#E50914] text-[10px]">AI / ML ENGINEER • CS GRADUATE</div>
-                        <div className="text-gray-400 text-[10px]">STATUS: 100% OPERATIONAL // READY</div>
+                        <div className="text-gray-400 text-[10px]">STATUS: OPEN TO WORK</div>
                       </div>
                     </div>
                   )}
@@ -221,8 +221,8 @@ export const InteractiveTerminal: React.FC = () => {
 
       {/* Bottom Footer */}
       <div className="mt-8 pt-4 border-t border-white/10 flex justify-between items-center text-xs text-gray-500">
-        <span>SESSION: ENCRYPTED_SSH_ED25519</span>
-        <span className="text-green-400">● 100% OPERATIONAL</span>
+        <span>SESSION: IN-BROWSER DEMO</span>
+        <span className="text-green-400">● ONLINE</span>
       </div>
     </section>
   );

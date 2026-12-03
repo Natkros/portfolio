@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Menu, X, Terminal, Film, Sparkles, Clapperboard, ChevronRight, ShieldCheck } from 'lucide-react';
 import { sound } from '../utils/audio';
-import kritarthPhoto from '../assets/images/kritarth_photo.png';
+import kritarthPhoto from '../assets/images/kritarth_photo.webp';
 
 interface NavigationProps {
   onOpenTerminal: () => void;
@@ -78,17 +78,17 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenTerminal, activeSe
             </div>
 
             <div className="flex items-center space-x-2">
-              <span className="font-bebas text-xl sm:text-2xl tracking-wider text-white group-hover:text-[#E50914] transition-colors">
+              <span className="whitespace-nowrap font-bebas text-xl sm:text-2xl tracking-wider text-white group-hover:text-[#E50914] transition-colors">
                 KRITARTH SAXENA
               </span>
-              <span className="hidden md:inline-block text-[10px] text-gray-400 font-semibold px-2 py-0.5 rounded bg-white/5 border border-white/10 ml-2">
+              <span className="text-[10px] text-gray-400 font-semibold px-2 py-0.5 rounded bg-white/5 border border-white/10 ml-2 hidden 2xl:inline-block whitespace-nowrap">
                 AI / ML ENGINEER // 2026
               </span>
             </div>
           </a>
 
           {/* Center: Cinematic Scene Nav (Desktop) */}
-          <nav className="hidden lg:flex items-center space-x-6 text-xs text-gray-300 font-medium">
+          <nav className="hidden xl:flex items-center space-x-4 whitespace-nowrap text-xs text-gray-300 font-medium">
             {navLinks.slice(0, 6).map((item) => (
               <a
                 key={item.label}
