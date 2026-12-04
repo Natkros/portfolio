@@ -1,7 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import photo from './assets/images/kritarth_photo.webp';
 import { EMAIL, EXPERIENCE, FAQ, GITHUB, LEADERSHIP, LINKEDIN, MORE, PROJECTS, RESUME, SKILLS } from './content';
 import Orbit from './Orbit';
+
+// three.js is large, so it is fetched separately
+const Deck = lazy(() => import('./Deck'));
 
 const out = { target: '_blank', rel: 'noreferrer' } as const;
 
@@ -49,7 +52,53 @@ const Portal: React.FC = () => {
   );
 };
 
+/** A plain list, for people who prefer less motion or whose device cannot draw 3D. */
+const ProjectList: React.FC = () => (
+    <section id="projects" className="wrap block">
+      <h2 className="dots title">Projects</h2>
+      {PROJECTS.map((p, i) => (
+        <details key={p.title} name="project" className="row" open={i === 0}>
+          <summary>
+            <span className="dots name">{p.title}</span>
+            <span className="tag">{p.tags}</span>
+          </summary>
+          <div className="inside">
+            <div>
+              <p>{p.text}</p>
+              <ul className="chips">
+                {p.tech.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <div className="links">
+                <a className="pill" href={p.repo} {...out}>
+                  View code ↗
+                </a>
+                {p.demo && (
+                  <a className="pill hot" href={p.demo} {...out}>
+                    Live demo ↗
+                  </a>
+                )}
+              </div>
+            </div>
+            {p.image ? (
+              <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+            ) : (
+              <ol className="flow">
+                {p.flow!.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </details>
+      ))}
+    </section>
+);
+
 export default function App() {
+  const [flat, setFlat] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   return (
     <>
       <nav aria-label="Sections">
@@ -79,46 +128,13 @@ export default function App() {
       <main>
         <Portal />
 
-        <section id="projects" className="wrap block">
-          <h2 className="dots title">Projects</h2>
-          {PROJECTS.map((p, i) => (
-            <details key={p.title} name="project" className="row" open={i === 0}>
-              <summary>
-                <span className="dots name">{p.title}</span>
-                <span className="tag">{p.tags}</span>
-              </summary>
-              <div className="inside">
-                <div>
-                  <p>{p.text}</p>
-                  <ul className="chips">
-                    {p.tech.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  <div className="links">
-                    <a className="pill" href={p.repo} {...out}>
-                      View code ↗
-                    </a>
-                    {p.demo && (
-                      <a className="pill hot" href={p.demo} {...out}>
-                        Live demo ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-                {p.image ? (
-                  <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
-                ) : (
-                  <ol className="flow">
-                    {p.flow!.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ol>
-                )}
-              </div>
-            </details>
-          ))}
-        </section>
+        {flat ? (
+          <ProjectList />
+        ) : (
+          <Suspense fallback={<section id="projects" className="deck" style={{ height: '100vh' }} />}>
+            <Deck onFail={() => setFlat(true)} />
+          </Suspense>
+        )}
 
         <section id="timeline" className="wrap block">
           <h2 className="dots title">Timeline</h2>

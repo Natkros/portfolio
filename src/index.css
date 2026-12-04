@@ -105,3 +105,15 @@ footer h2 { font-size: clamp(54px, 13vw, 180px); color: var(--lime); }
 }
 
 .monogram { position: absolute; left: 50%; top: 46%; translate: -50% -50%; z-index: 120; font-size: clamp(96px, 26vmin, 250px); color: var(--white); text-shadow: 0 6px 30px rgba(18, 16, 42, 0.35); pointer-events: none; }
+
+.deck { position: relative; }
+.deck-stick { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 480px; display: flex; flex-direction: column; padding: 66px 0 20px; overflow: hidden; }
+.deck h2 { font-size: clamp(40px, 6vw, 76px); }
+.deck-stage { flex: 1; min-height: 0; touch-action: pan-y; }
+.deck-stage canvas { display: block; }
+.deck-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.deck-bar .links { margin: 0; }
+.steps { display: flex; gap: 6px; }
+.steps button { width: 14px; height: 14px; border-radius: 99px; border: 0; background: var(--white); cursor: pointer; transition: width 0.25s, background 0.2s; }
+.steps button[aria-current='true'] { width: 36px; background: var(--ink); }
+.steps button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
