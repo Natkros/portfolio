@@ -1,10 +1,11 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import photo from './assets/images/kritarth_photo.webp';
-import { EMAIL, EXPERIENCE, FAQ, GITHUB, LEADERSHIP, LINKEDIN, MORE, PROJECTS, RESUME, SKILLS } from './content';
+import { EMAIL, FAQ, GITHUB, LINKEDIN, MORE, PROJECTS, RESUME, SKILLS, TIMELINE } from './content';
 import Orbit from './Orbit';
 
 // three.js is large, so it is fetched separately
-const Deck = lazy(() => import('./Deck'));
+const WorkGlobe = lazy(() => import('./three/WorkGlobe'));
+const TimelineStack = lazy(() => import('./three/TimelineStack'));
 
 const out = { target: '_blank', rel: 'noreferrer' } as const;
 
@@ -52,10 +53,26 @@ const Portal: React.FC = () => {
   );
 };
 
+const TimelineList: React.FC = () => (
+  <section id="timeline" className="wrap block">
+    <h2 className="dots title">Timeline</h2>
+    {TIMELINE.map((t) => (
+      <article key={t.name} className="slot">
+        <p className="dots when">{t.when}</p>
+        <div>
+          <h3>{t.name}</h3>
+          <p className="tag">{t.role}</p>
+          <p>{t.text}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+);
+
 /** A plain list, for people who prefer less motion or whose device cannot draw 3D. */
 const ProjectList: React.FC = () => (
     <section id="projects" className="wrap block">
-      <h2 className="dots title">Projects</h2>
+      <h2 className="dots title">My Work</h2>
       {PROJECTS.map((p, i) => (
         <details key={p.title} name="project" className="row" open={i === 0}>
           <summary>
@@ -105,7 +122,7 @@ export default function App() {
         <a href="#top" className="brand dots">
           ks
         </a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">My Work</a>
         <a href="#timeline">Timeline</a>
         <a href="#more">More</a>
         <a href="#contact" className="hot">
@@ -131,35 +148,18 @@ export default function App() {
         {flat ? (
           <ProjectList />
         ) : (
-          <Suspense fallback={<section id="projects" className="deck" style={{ height: '100vh' }} />}>
-            <Deck onFail={() => setFlat(true)} />
+          <Suspense fallback={<section id="projects" className="show night" style={{ height: '100vh' }} />}>
+            <WorkGlobe onFail={() => setFlat(true)} />
           </Suspense>
         )}
 
-        <section id="timeline" className="wrap block">
-          <h2 className="dots title">Timeline</h2>
-          {[
-            ...EXPERIENCE.map((e) => ({ name: e.company, role: e.role, when: e.when, text: e.points.join(' ') })),
-            ...LEADERSHIP.map((l) => ({ name: l.title, role: 'Team lead', when: l.when.replace('Team lead · ', ''), text: l.text })),
-          ].map((t) => (
-            <article key={t.name} className="slot">
-              <p className="dots when">{t.when}</p>
-              <div>
-                <h3>{t.name}</h3>
-                <p className="tag">{t.role}</p>
-                <p>{t.text}</p>
-              </div>
-            </article>
-          ))}
-          <article className="slot">
-            <p className="dots when">2022 – 2026</p>
-            <div>
-              <h3>Graphic Era (Deemed to be University), Dehradun</h3>
-              <p className="tag">B.Tech, Computer Science & Engineering</p>
-              <p>CGPA 7.0.</p>
-            </div>
-          </article>
-        </section>
+        {flat ? (
+          <TimelineList />
+        ) : (
+          <Suspense fallback={<section id="timeline" className="show" style={{ height: '100vh' }} />}>
+            <TimelineStack onFail={() => setFlat(true)} />
+          </Suspense>
+        )}
 
         <section id="more" className="wrap block">
           <h2 className="dots title">More work</h2>

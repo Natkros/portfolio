@@ -141,3 +141,10 @@ export const MANIFESTO: [string, string][] = [
   ['Tests show', 'when it doesn’t.'],
   ['I keep only what', 'the numbers support.'],
 ];
+
+// Work, team and study history, newest first.
+export const TIMELINE: { name: string; role: string; when: string; text: string }[] = [
+  ...EXPERIENCE.map((e) => ({ name: e.company, role: e.role, when: e.when, text: e.points.join(' ') })),
+  ...LEADERSHIP.map((l) => ({ name: l.title, role: 'Team lead', when: l.when.replace('Team lead · ', ''), text: l.text })),
+  { name: 'Graphic Era (Deemed to be University)', role: 'B.Tech, Computer Science & Engineering', when: '2022 – 2026', text: 'Studied in Dehradun and graduated with a CGPA of 7.0.' },
+];
