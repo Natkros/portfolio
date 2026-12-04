@@ -1,11 +1,12 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import photo from './assets/images/kritarth_photo.webp';
-import { EMAIL, FAQ, GITHUB, LINKEDIN, MORE, PROJECTS, RESUME, SKILLS, TIMELINE } from './content';
+import { EMAIL, FAQ, GITHUB, LINKEDIN, PROJECTS, RESUME, SKILLS, TIMELINE } from './content';
 import Orbit from './Orbit';
 
 // three.js is large, so it is fetched separately
 const WorkGlobe = lazy(() => import('./three/WorkGlobe'));
 const TimelineStack = lazy(() => import('./three/TimelineStack'));
+const Toolkit = lazy(() => import('./three/Toolkit'));
 
 const out = { target: '_blank', rel: 'noreferrer' } as const;
 
@@ -69,6 +70,22 @@ const TimelineList: React.FC = () => (
   </section>
 );
 
+const ToolList: React.FC = () => (
+  <section id="toolkit" className="wrap block">
+    <h2 className="dots title">Toolkit</h2>
+    {SKILLS.map(([group, items]) => (
+      <div key={group} className="kit">
+        <h3>{group}</h3>
+        <ul className="chips">
+          {items.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+);
+
 /** A plain list, for people who prefer less motion or whose device cannot draw 3D. */
 const ProjectList: React.FC = () => (
     <section id="projects" className="wrap block">
@@ -124,7 +141,7 @@ export default function App() {
         </a>
         <a href="#projects">My Work</a>
         <a href="#timeline">Timeline</a>
-        <a href="#more">More</a>
+        <a href="#toolkit">Toolkit</a>
         <a href="#contact" className="hot">
           Contact
         </a>
@@ -161,41 +178,16 @@ export default function App() {
           </Suspense>
         )}
 
-        <section id="more" className="wrap block">
-          <h2 className="dots title">More work</h2>
-          <div className="cards">
-            {MORE.map((m, i) => (
-              <article key={m.repo} className="card">
-                <span className={`ball ball-${i % 4}`} aria-hidden="true" />
-                <h3>{m.title}</h3>
-                <p>{m.text}</p>
-                <div className="links">
-                  <a className="pill" href={`${GITHUB}/${m.repo}`} {...out}>
-                    Code ↗
-                  </a>
-                  {m.demo && (
-                    <a className="pill hot" href={m.demo} {...out}>
-                      Live ↗
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+        {flat ? (
+          <ToolList />
+        ) : (
+          <Suspense fallback={<section id="toolkit" className="show night" style={{ height: '100vh' }} />}>
+            <Toolkit onFail={() => setFlat(true)} />
+          </Suspense>
+        )}
 
-          <h2 className="dots title second">Toolkit</h2>
-          {SKILLS.map(([group, items]) => (
-            <div key={group} className="kit">
-              <h3>{group}</h3>
-              <ul className="chips">
-                {items.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <h2 className="dots title second">Questions</h2>
+        <section id="questions" className="wrap block">
+          <h2 className="dots title">Questions</h2>
           {FAQ.map(([q, a]) => (
             <details key={q} name="faq" className="faq">
               <summary>{q}</summary>

@@ -103,14 +103,6 @@ export const LEADERSHIP = [
   { title: 'Compiler for C', when: 'Team lead · Feb 2025 – May 2025', text: 'Led the team building a compiler for the C language.' },
 ];
 
-export const MORE: { title: string; text: string; repo: string; demo?: string }[] = [
-  { title: 'Amazon India Dashboard', text: 'Sales, profit, orders and geography on one page, with live filters.', repo: 'Amazon-India-Repository', demo: 'https://natkros.github.io/Amazon-India-Repository/' },
-  { title: 'PetVision', text: 'Cat vs dog classifier: MobileNetV2 reaches 90.0% on 2,000 held-out photos, with Grad-CAM.', repo: 'Image-Classification' },
-  { title: 'Multimodal RAG Assistant', text: 'Search across PDFs, images, audio, video and code with enforced citations.', repo: 'Multimodal-RAG-Assistant' },
-  { title: 'AI Bug Analyzer', text: 'Predicts bug-prone code modules from code metrics, served by a Flask API.', repo: 'ai-bug-analyzer' },
-  { title: 'Property Post Maker', text: 'Single-file tools that turn property details into a branded listing post.', repo: 'property-post-maker' },
-];
-
 export const SKILLS: [string, string[]][] = [
   ['Languages', ['Python', 'SQL', 'C++', 'TypeScript']],
   ['Generative AI', ['RAG', 'LangGraph', 'LangChain', 'LLM evaluation', 'Prompt engineering', 'Hugging Face', 'Claude API']],

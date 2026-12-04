@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 export type View = { w: number; h: number; tall: boolean };
-export type Tick = { progress: number; enter: number; px: number; py: number; now: number; dt: number };
+export type Tick = {
+  progress: number;
+  enter: number;
+  px: number;
+  py: number;
+  now: number;
+  dt: number;
+  /** Where the mouse or the last tap is over the drawing, from -1 to 1. */
+  pointer: { x: number; y: number } | null;
+};
 
 export type Scene3D = {
   resize: (view: View) => void;
@@ -35,6 +44,7 @@ export const settle = (at: number) => {
 export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: number) => void, onFail: () => void) {
   const section = useRef<HTMLElement>(null);
   const holder = useRef<HTMLDivElement>(null);
+  const waker = useRef(() => {});
 
   useEffect(() => {
     const root = section.current!;
@@ -56,13 +66,24 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
     let visible = false;
     let gone = false;
     let last = 0;
+    let touching = false;
     const aim = { progress: 0, enter: 0, px: 0, py: 0 };
     const at = { ...aim };
 
     const wake = () => {
       if (!frame && visible && !gone) frame = requestAnimationFrame(draw);
     };
+    waker.current = wake;
+    let spot: { x: number; y: number } | null = null; // in window pixels
     const world = build({ scene, renderer, wake });
+
+    const pointerNow = () => {
+      if (!spot) return null;
+      const r = host.getBoundingClientRect();
+      const x = ((spot.x - r.left) / r.width) * 2 - 1;
+      const y = -((spot.y - r.top) / r.height) * 2 + 1;
+      return Math.abs(x) <= 1 && Math.abs(y) <= 1 ? { x, y } : null;
+    };
 
     function draw(now: number) {
       frame = 0;
@@ -75,7 +96,7 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
         at[key] += (aim[key] - at[key]) * k;
         gap += Math.abs(aim[key] - at[key]);
       }
-      const alive = world.frame({ ...at, now, dt });
+      const alive = world.frame({ ...at, now, dt, pointer: pointerNow() });
       renderer.render(scene, camera);
       if (alive || gap > 0.0008) wake();
       else last = 0;
@@ -86,6 +107,7 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
       aim.progress = clamp(-box.top / (box.height - window.innerHeight));
       aim.enter = clamp(1 - box.top / window.innerHeight);
       onScroll(aim.progress);
+      if (touching) spot = null; // a tap is forgotten once the page moves on
       wake();
     };
     const resize = () => {
@@ -106,14 +128,18 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
       return world.link?.(ray) ?? null;
     };
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+      touching = e.pointerType !== 'mouse';
+      spot = { x: e.clientX, y: e.clientY };
+      wake();
+      if (touching) return;
       const r = host.getBoundingClientRect();
       aim.px = (e.clientX - r.left) / r.width - 0.5;
       aim.py = (e.clientY - r.top) / r.height - 0.5;
       host.style.cursor = under(e) ? 'pointer' : '';
-      wake();
     };
-    const leave = () => {
+    const leave = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return; // lifting a finger keeps the choice
+      spot = null;
       aim.px = aim.py = 0;
       wake();
     };
@@ -136,6 +162,7 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
     resize();
     window.addEventListener('scroll', scroll, { passive: true });
     host.addEventListener('pointermove', move);
+    host.addEventListener('pointerdown', move);
     host.addEventListener('pointerleave', leave);
     host.addEventListener('click', click);
 
@@ -146,6 +173,7 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
       sized.disconnect();
       window.removeEventListener('scroll', scroll);
       host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerdown', move);
       host.removeEventListener('pointerleave', leave);
       host.removeEventListener('click', click);
       world.dispose();
@@ -154,7 +182,7 @@ export function useStage(build: (kit: Kit) => Scene3D, onScroll: (progress: numb
     };
   }, []);
 
-  return { section, holder };
+  return { section, holder, wake: () => waker.current() };
 }
 
 /** Keeps track of the card being shown and scrolls to a chosen one. */
